@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/*
+ * Palette copied from the yugen-presave repo, where it was sampled from the
+ * cover art and contrast-checked. If it changes there, change it here too.
+ */
+@theme inline {
+  --color-ink-950: #040d12;
+  --color-ink-900: #0a1f28;
+  --color-mist: #c5d1da;
+
+  --color-card: #f6f3ed;
+  --color-card-muted: #e7e1d6;
+  --color-card-ink: #1a1d1f;
+  --color-card-faint: #5a6064;
+
+  --color-accent-bright: #ffdfa8;
+  --color-cta: #14171a;
+
+  --font-sans: var(--font-inter);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-card);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
