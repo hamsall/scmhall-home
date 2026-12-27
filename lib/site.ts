@@ -73,4 +73,12 @@ export const linkGroups: LinkGroup[] = [
 ];
 
 /** The Shows section stays hidden until there's an upcoming date here. */
-export const shows: Show[] = [];
+export const shows: Show[] = [
+  {
+    date: "2027-01-31",
+    venue: "The Star in Shoreditch",
+    city: "London",
+    ticketUrl:
+      "https://www.seetickets.com/event/rough-edges-presents-the-star-in-shoreditch/the-star-in-shoreditch/3765954?src=SamHall",
+  },
+];
