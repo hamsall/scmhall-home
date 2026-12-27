@@ -1,84 +1,51 @@
 /**
- * Everything on the page lives here. To add a link or a show, edit this file;
- * the components shouldn't need to change.
+ * Everything on the front page lives here. When a subdomain goes live, change
+ * its `href` and `note`, and set `live` to true.
  */
 
-export type IconName = "spotify" | "apple-music" | "youtube-music" | "amazon-music";
-
-export type LinkItem = {
-  label: string;
+export type Site = {
+  name: string;
+  line: string;
+  note: string;
   href: string;
-  description?: string;
-  icon?: IconName;
-};
-
-export type LinkGroup = {
-  heading: string;
-  links: LinkItem[];
-};
-
-export type Show = {
-  /** YYYY-MM-DD. Past shows drop off the page on their own. */
-  date: string;
-  venue: string;
-  city: string;
-  /** Leave out for free or door-only shows. */
-  ticketUrl?: string;
+  live: boolean;
+  /** The one site the page is steering people towards. */
+  featured?: boolean;
 };
 
 export const profile = {
   name: "Sam Hall",
-  tagline: "On writing books, making music and thinking thoughts on tea and the spirit",
   image: "/yugen-cover.jpg",
 };
 
-export const substackUrl = "https://scmhall.substack.com";
-
-export const linkGroups: LinkGroup[] = [
+export const sites: Site[] = [
   {
-    heading: "Yūgen, the EP",
-    links: [
-      {
-        label: "Spotify",
-        icon: "spotify",
-        href: "https://open.spotify.com/album/0oDjObLTKHWZuBRAnQ2enA",
-      },
-      {
-        label: "Apple Music",
-        icon: "apple-music",
-        href: "https://music.apple.com/gb/album/y%C5%ABgen-ep/6810440796",
-      },
-      {
-        label: "YouTube Music",
-        icon: "youtube-music",
-        href: "https://music.youtube.com/playlist?list=OLAK5uy_mvoLtxpbhiuLWH1mFsUhPdQcXRYkQ5gLU",
-      },
-      {
-        label: "Amazon Music",
-        icon: "amazon-music",
-        href: "https://music.amazon.com/albums/B0HJ9QMDD5",
-      },
-    ],
+    name: "Music",
+    line: "Folk Music in London, UK",
+    note: "Listen and find upcoming shows",
+    href: "https://music.scmhall.blog",
+    live: true,
+    featured: true,
   },
   {
-    heading: "Writing",
-    links: [
-      {
-        label: "tea and jam journals",
-        description: "Essays on Substack",
-        href: substackUrl,
-      },
-    ],
+    name: "Design",
+    line: "Product Design on Earth",
+    note: "Portfolio, currently at hamsall.blog",
+    href: "https://hamsall.blog",
+    live: true,
   },
-];
-
-/** The Shows section stays hidden until there's an upcoming date here. */
-export const shows: Show[] = [
   {
-    date: "2027-01-31",
-    venue: "The Star in Shoreditch",
-    city: "London",
-    ticketUrl:
-      "https://www.seetickets.com/event/rough-edges-presents-the-star-in-shoreditch/the-star-in-shoreditch/3765954?src=SamHall",
+    name: "Writing",
+    line: "Sci-Fi in places far away",
+    note: "Coming soon. Read on Substack for now",
+    href: "https://scmhall.substack.com/s/writing",
+    live: false,
+  },
+  {
+    name: "Tea",
+    line: "Tea Head in this strange state we call reality",
+    note: "Coming soon. Read on Substack for now",
+    href: "https://scmhall.substack.com/s/tea",
+    live: false,
   },
 ];

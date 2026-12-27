@@ -11,7 +11,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const description = `Music, writing and shows from ${profile.name}.`;
+const description = `${profile.name}: music, product design, writing and tea.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://scmhall.blog"),

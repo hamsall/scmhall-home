@@ -2,10 +2,20 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    // Default (75) for the crisp in-card cover art, 30 for the blurred
-    // decorative background layer in app/layout.tsx (low quality is
-    // imperceptible once blurred, and keeps mobile-data payload down).
+    // 75 for the avatar, 30 for the blurred background.
     qualities: [30, 75],
+  },
+  async redirects() {
+    return [
+      // Until the new design portfolio exists, send its subdomain to the
+      // current one. Temporary (307), so browsers don't cache it for good.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "design.scmhall.blog" }],
+        destination: "https://hamsall.blog",
+        permanent: false,
+      },
+    ];
   },
 };
 

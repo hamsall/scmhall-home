@@ -3,7 +3,7 @@
  * a focus-ring check, and reduced motion.
  *
  * Start the app first, then `npm run a11y`. Override the target with
- * BASE_URL. The inside of the Substack iframe is skipped: it's their markup.
+ * BASE_URL.
  */
 import { AxeBuilder } from "@axe-core/playwright";
 import { chromium } from "playwright";
@@ -15,8 +15,8 @@ const context = await browser.newContext({ viewport: { width: 390, height: 844 }
 const page = await context.newPage();
 await page.goto(baseUrl, { waitUntil: "networkidle" });
 
-const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).exclude("iframe").analyze();
-console.log("Violations (own markup only):", results.violations.length);
+const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+console.log("Violations:", results.violations.length);
 for (const violation of results.violations) {
   console.log(`\n[${violation.impact}] ${violation.id}: ${violation.help}`);
   for (const node of violation.nodes) {
