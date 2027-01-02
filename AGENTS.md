@@ -18,6 +18,7 @@ One repo per subdomain. The mailing list is Substack (S.C.M Hall), shared by all
 - Content lives in `lib/site.ts`. Components only display it.
 - Server components only, unless something truly needs the browser.
 - Next.js, strict TypeScript, Tailwind. No new dependencies without a reason.
+- Umami counts page views. All three sites share one website ID, so filter by tag: `design`, `music` or `home`.
 - Small commits with descriptive messages.
 
 ## Commands

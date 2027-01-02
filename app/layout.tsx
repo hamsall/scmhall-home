@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Image from "next/image";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { profile } from "@/lib/site";
 import "./globals.css";
@@ -47,6 +48,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </div>
 
         {children}
+
+        {/* Umami: no cookies. One ID for all three sites, told apart by tag. Only counts the live domain. */}
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="56fe9567-faf3-404c-b0c4-7ff2a4678690"
+          data-domains="scmhall.blog"
+          data-tag="home"
+        />
       </body>
     </html>
   );
