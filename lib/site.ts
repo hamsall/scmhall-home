@@ -30,8 +30,8 @@ export const sites: Site[] = [
   {
     name: "Design",
     line: "Product Design on Earth",
-    note: "Portfolio, currently at hamsall.blog",
-    href: "https://hamsall.blog",
+    note: "Case studies and my CV",
+    href: "https://design.scmhall.blog",
     live: true,
   },
   {
